@@ -30,12 +30,18 @@ def ndcg_at_k(ranked: list[str], relevant: set[str], k: int) -> float:
 
 def evaluate(rankings: Rankings, qrels: Qrels, ks: tuple[int, ...]) -> dict[str, float]:
     """Mean metrics over queries that have at least one relevant document."""
+    per_query = per_query_scores(rankings, qrels, ks)
+    return {name: round(sum(scores.values()) / len(scores), 4)
+            for name, scores in per_query.items()}
+
+
+def per_query_scores(rankings: Rankings, qrels: Qrels, ks: tuple[int, ...]) -> dict[str, dict[str, float]]:
+    """Unaggregated scores keyed by metric then query, for interval estimation."""
     usable = [qid for qid in sorted(rankings) if qrels.get(qid)]
     if not usable:
         raise ValueError("no query in the rankings has qrels")
-    metrics: dict[str, float] = {}
+    scores: dict[str, dict[str, float]] = {}
     for k in ks:
         for name, fn in (("recall", recall_at_k), ("mrr", mrr_at_k), ("ndcg", ndcg_at_k)):
-            scores = [fn(rankings[qid], set(qrels[qid]), k) for qid in usable]
-            metrics[f"{name}@{k}"] = sum(scores) / len(scores)
-    return {key: round(value, 4) for key, value in metrics.items()}
+            scores[f"{name}@{k}"] = {qid: fn(rankings[qid], set(qrels[qid]), k) for qid in usable}
+    return scores

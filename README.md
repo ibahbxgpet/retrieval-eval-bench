@@ -57,12 +57,29 @@ document by rank 5, and only the two-relevant-document query (`q6`) costs
 BM25 recall@1. Replace these rows with your own runs; artifacts land in
 `runs/`, which is gitignored.
 
+### Confidence intervals
+
+```sh
+python -m evalbench.run --dataset examples/toy --seed 13 --k 5 \
+    --bootstrap 2000 --out runs/ci.json --report runs/ci.md
+```
+
+`--bootstrap N` resamples per-query scores N times with a seeded RNG and stores
+a 95% percentile interval per metric under `ci` in the artifact. `--report`
+renders a markdown table from the same artifact. With four test queries the
+intervals are wide; treat them as a variance signal, not a verdict.
+
+For a paired comparison, `evalbench.stats.paired_delta` runs a sign-flip
+permutation test over the same per-query scores.
+
 ## Layout
 
 ```
 evalbench/data.py        JSONL loading, stable splits, split digests
 evalbench/index.py       BM25 reference index, hashed bag-of-words floor
-evalbench/metrics.py     recall@k, MRR@k, nDCG@k
+evalbench/metrics.py     recall@k, MRR@k, nDCG@k, per-query extraction
+evalbench/stats.py       bootstrap intervals, paired permutation test
+evalbench/report.py      markdown table renderer
 evalbench/run.py         CLI: evaluate, verify, write artifact
 examples/toy/            twelve-document toy dataset
 tests/                   metric and split invariants
@@ -85,8 +102,8 @@ every artifact.
 - BM25 without stemming or stopword handling; tokenization is lowercase and
   alphanumeric-only.
 - Single-relevance-level qrels (binary), so graded nDCG needs a qrels extension.
-- No significance testing in the base harness yet (see the `feature/stats`
-  branch).
+- Intervals are percentile bootstrap over the evaluated queries only; with a
+  handful of queries they are wide and not population estimates.
 
 ## License
 

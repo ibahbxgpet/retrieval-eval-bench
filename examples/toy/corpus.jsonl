@@ -1,0 +1,12 @@
+{"doc_id": "d1", "title": "Retrieval evaluation", "text": "Recall and nDCG measure ranked retrieval quality against relevance judgements."}
+{"doc_id": "d2", "title": "BM25", "text": "BM25 ranks documents with term frequency saturation and document length normalisation."}
+{"doc_id": "d3", "title": "Dense retrieval", "text": "Dense dual encoders embed queries and passages for nearest neighbour retrieval."}
+{"doc_id": "d4", "title": "Reproducibility", "text": "Fixed seeds, pinned splits and published artifacts make retrieval results reproducible."}
+{"doc_id": "d5", "title": "Sourdough", "text": "A sourdough starter needs flour, water and daily feeding to stay alive."}
+{"doc_id": "d6", "title": "Split digests", "text": "A digest over sorted query ids detects silent changes to an evaluation split."}
+{"doc_id": "d7", "title": "BM25 tuning", "text": "The b parameter of BM25 controls document length normalisation; k1 controls term frequency saturation."}
+{"doc_id": "d8", "title": "Metric choices", "text": "Recall, precision and graded relevance metrics answer different questions about retrieval quality."}
+{"doc_id": "d9", "title": "Contrastive training", "text": "Dense encoders are trained with in-batch negatives before index construction."}
+{"doc_id": "d10", "title": "Wild yeast", "text": "Wild yeast bread rises slowly and needs a warm kitchen and patience."}
+{"doc_id": "d11", "title": "Split leakage", "text": "Leakage between evaluation split and training data changes reported numbers."}
+{"doc_id": "d12", "title": "Seed handling", "text": "Store the seed next to the config; a seed in a shell history is not a record."}
